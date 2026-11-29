@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFDI.TV</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #17152b;
+}
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #17152b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .6s, visibility .6s;
+}
+
+#loading-screen.finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.brand img {
+  width: 190px;
+  max-width: 65%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand span {
+  font-size: 35px;
+  font-weight: 900;
+  color: #f5d547;
+}
+
+.loading-brand {
+  animation: bounce 1s infinite alternate;
+}
+
+.loading-text {
+  padding: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.loading-bar {
+  width: 190px;
+  height: 9px;
+  background: #393263;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 40%;
+  background: #f5d547;
+  animation: loading 2s infinite;
+}
+
+@keyframes loading {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(350%); }
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: #29234b;
+  border-bottom: 4px solid #f5d547;
+}
+
+header .brand img {
+  width: 180px;
+}
+
+header p {
+  margin: 5px 0 0;
+  color: #ddd9f5;
+}
+
+main {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  padding: 22px 15px;
+}
+
+.section-title,
+.menu-title {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.live-container {
+  background: #29234b;
+  border: 2px solid #51468c;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.live-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+.live-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.on-air {
+  color: #ff6565;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.player-info {
+  padding: 15px;
+}
+
+.player-info h3 {
+  margin: 0 0 7px;
+}
+
+.player-info p {
+  margin: 0;
+  color: #c5c0df;
+  font-size: 13px;
+}
+
+.menu-title {
+  margin-bottom: 15px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.menu button {
+  min-height: 75px;
+  padding: 15px 8px;
+  border: 2px solid #51468c;
+  border-radius: 13px;
+  background: #393263;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu button:active {
+  background: #5b4c9c;
+  transform: scale(.97);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa4ce;
+  font-size: 12px;
+}
+
+@media (min-width: 650px) {
+  .menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading-screen">
+  <div class="brand loading-brand">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Battle_for_Dream_Island_%28logo%29.svg"
+      alt="Battle for Dream Island">
+    <span>.TV</span>
+  </div>
+
+  <div class="loading-text">
+    Don't worry! The website will open in a few seconds...
+  </div>
+
+  <div class="loading-bar">
+    <div class="loading-progress"></div>
+  </div>
+
+  <p>LOADING...</p>
+</div>
+
+<header>
+  <div class="brand">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Battle_for_Dream_Island_%28logo%29.svg"
+      alt="Battle for Dream Island">
+    <span>.TV</span>
+  </div>
+
+  <p>Your Object Show Television!</p>
+</header>
+
+<main>
+
+<h2 class="section-title">📺 Live Television</h2>
+
+<section class="live-container">
+
+  <div class="live-heading">
+    <h2>BFDI.TV LIVE</h2>
+    <span class="on-air">● ON AIR</span>
+  </div>
+
+  <div class="player">
+    <iframe
+    src="https://www.youtube.com/embed/M7lc1UVf-VE?origin=http://192.168.0.11:8080"
+  title="BFDI.TV Live"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="player-info">
+    <h3>Now Playing</h3>
+    <p>Welcome to BFDI.TV Live!</p>
+  </div>
+
+</section>
+
+<h2 class="menu-title">Explore BFDI.TV</h2>
+
+<section class="menu">
+  <button>Episodes</button>
+  <button>BFDI Minigame</button>
+  <button>LOFI Mode</button>
+  <button>BFDI Music</button>
+  <button>Community Chat</button>
+  <button>Customize Wallpaper</button>
+  <button>Achievements</button>
+</section>
+
+</main>
+
+<footer>
+  BFDI.TV © 2026 — Made for Object Show fans!
+</footer>
+
+<script>
+const loadingScreen = document.getElementById("loading-screen");
+
+function finishLoading() {
+  loadingScreen.classList.add("finished");
+}
+
+window.addEventListener("load", () => {
+  setTimeout(finishLoading, 1800);
+});
+
+setTimeout(finishLoading, 5000);
+</script>
+
+</body>
+</html>
+
+
